@@ -39,6 +39,7 @@ export const EntriesPage: React.FC = () => {
   });
 
   const entries = entriesData?.entries || [];
+  console.log("Entries data:", entries);
   const pagination = entriesData?.pagination;
 
   const filteredEntries = entries.filter(
@@ -48,6 +49,8 @@ export const EntriesPage: React.FC = () => {
   );
 
   const handleDelete = async (id: string) => {
+    console.log("Deleting entry with ID:", id);
+
     if (!confirm("Are you sure you want to delete this entry?")) return;
 
     try {
@@ -67,21 +70,21 @@ export const EntriesPage: React.FC = () => {
   const GridView = () => (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {filteredEntries.map((entry) => (
-        <div key={entry._id} className="card hover:shadow-md transition-shadow">
+        <div key={entry.id} className="card hover:shadow-md transition-shadow">
           <div className="flex justify-between items-start mb-3">
             <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 line-clamp-1">
               {entry.title}
             </h3>
             <div className="flex items-center space-x-2 flex-shrink-0">
               <button
-                onClick={() => navigate(`/edit/${entry._id}`)}
+                onClick={() => navigate(`/edit/${entry.id}`)}
                 className="p-2 text-gray-400 hover:text-gray-600 transition-colors"
                 title="Edit entry"
               >
                 <Edit className="w-4 h-4" />
               </button>
               <button
-                onClick={() => handleDelete(entry._id)}
+                onClick={() => handleDelete(entry.id)}
                 className="p-2 text-gray-400 hover:text-red-600 transition-colors"
                 title="Delete entry"
               >
@@ -149,7 +152,7 @@ export const EntriesPage: React.FC = () => {
         <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
           {filteredEntries.map((entry) => (
             <tr
-              key={entry._id}
+              key={entry.id}
               className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             >
               <td className="px-4 sm:px-6 py-4">
@@ -191,14 +194,14 @@ export const EntriesPage: React.FC = () => {
               <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm font-medium">
                 <div className="flex items-center space-x-2">
                   <button
-                    onClick={() => navigate(`/edit/${entry._id}`)}
+                    onClick={() => navigate(`/edit/${entry.id}`)}
                     className="text-primary-600 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
                     title="Edit entry"
                   >
                     <Edit className="w-4 h-4" />
                   </button>
                   <button
-                    onClick={() => handleDelete(entry._id)}
+                    onClick={() => handleDelete(entry.id)}
                     className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
                     title="Delete entry"
                   >
